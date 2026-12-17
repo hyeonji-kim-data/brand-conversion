@@ -16,7 +16,7 @@ Did every kind of product sell better before Black Friday, or only a few? Using 
 
 ## Data
 
-Public [eCommerce Events History in Cosmetics Shop](https://www.kaggle.com/datasets/mkechinov/ecommerce-events-history-in-cosmetics-shop) dataset (Kaggle; collected by Open CDP). [Add the dataset license from the Kaggle page.] The raw files are not included here; download the five monthly CSVs and load them into BigQuery as described in [How to run](#how-to-run). The processed table built from them, `data/brand_week_category.csv`, is included.
+Public [eCommerce Events History in Cosmetics Shop](https://www.kaggle.com/datasets/mkechinov/ecommerce-events-history-in-cosmetics-shop) dataset (Kaggle; collected by Open CDP), provided by REES46 Marketing Platform. The raw files are not included here; download the five monthly CSVs and load them into BigQuery as described in [How to run](#how-to-run). The processed table built from them, `data/brand_week_category.csv`, is included.
 
 | File | Size | Use in this project |
 | --- | --- | --- |
@@ -133,7 +133,7 @@ Hair care & color tended to have lower usual conversion than Nail polish & gel, 
 
 1. Download the five monthly CSVs from Kaggle and load them into BigQuery as `ecommerce.2019_oct`, `ecommerce.2019_nov`, `ecommerce.2019_dec`, `ecommerce.2020_jan`, and `ecommerce.2020_feb`.
 2. Run `sql/category_pipeline.sql` from top to bottom, then save the last query in step C-5 as `data/brand_week_category.csv`. (The file is already included, so this step is optional.)
-3. `pip install -r requirements.txt` (tested on Python [3.x.x]).
+3. `pip install -r requirements.txt` (tested on Python [3.15.2]).
 4. Run `notebooks/brand_category_analysis.ipynb`. Outputs are saved to `outputs/main/`; set `CATEGORY_SCHEME = "nail"` to run the merged-nail version into `outputs/nail/`.
 
 ## Repository structure
@@ -142,18 +142,16 @@ Hair care & color tended to have lower usual conversion than Nail polish & gel, 
 brand-conversion/
 ├── README.md
 ├── requirements.txt
+├── brand_category_analysis.ipynb   # analysis notebook
 ├── sql/
-│   └── category_pipeline.sql      # BigQuery: cleaning, brand-week panel, categories, price
-├── notebooks/
-│   └── brand_category_analysis.ipynb
+│   └── category_pipeline.sql       # BigQuery: cleaning, brand-week panel, categories, price
 ├── data/
-│   └── brand_week_category.csv    # analysis table, created by the SQL
+│   └── brand_week_category.csv     # analysis table, created by the SQL
 └── outputs/
-    ├── main/                      # figures, tables, and summary.txt (6 categories)
-    └── nail/                      # same for the merged-nail version
+    ├── main/                       # figures, tables, and summary.txt (6 categories)
+    └── nail/                       # same for the merged-nail version
 ```
 
-AI tools were used to help with coding and English writing.
 
 ## References
 
