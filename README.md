@@ -1,4 +1,4 @@
-# Comparing Black Friday Conversion Across Product Categories with Linear Mixed-Effects Models
+# Comparing the Pre-Black Friday Rise in Conversion Across Product Categories with Linear Mixed-Effects Models
 
 Did every kind of product sell better before Black Friday, or only a few? Using 20 weeks of clickstream data from an online cosmetics store, this project compares how much conversion rose in the week before Black Friday across six product categories, and checks whether apparent category differences come from brand size or price instead.
 
