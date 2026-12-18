@@ -2,7 +2,7 @@
 
 Did every kind of product sell better before Black Friday, or only a few? Using 20 weeks of clickstream data from an online cosmetics store, this project compares how much conversion rose in the week before Black Friday across six product categories, and checks whether apparent category differences come from brand size or price instead.
 
-**Found that conversion was higher in the week before Black Friday in all six categories (+2.2 to +3.4 percentage points), with no clear difference between categories, and that differences in usual conversion between categories were largely in line with price.**
+**Found that conversion was higher in the week before Black Friday in all six categories (+2.2 to +3.4 percentage points), with no clear difference between categories, and that differences in usual conversion between categories were partly associated with price.**
 
 - **Tools:** SQL (BigQuery), Python (pandas, NumPy, statsmodels, matplotlib)
 - **Methods:** linear mixed-effects models with brand-level random intercepts and time slopes; likelihood-ratio tests; pairwise comparisons with Holm-adjusted p-values; sensitivity analyses
@@ -48,7 +48,7 @@ Public [eCommerce Events History in Cosmetics Shop](https://www.kaggle.com/datas
 
   `pre_BF` and `BF` equal 1 only in the week before Black Friday (week of 2019-11-18) and the Black Friday week (week of 2019-11-25). The reference category is Nail polish & gel, the category with the most brands. Models are compared with ML and reported with REML (statsmodels `MixedLM`).
 - **Testing:** a likelihood-ratio test of whether the pre-Black Friday rise differs across categories, then all 15 category pairs compared on baseline conversion and on the rise, with Holm-adjusted p-values (Benjamini–Hochberg as a reference).
-- **Reading the estimates:** category estimates are for a brand of average size and price, at the week's point in the 20-week trend, converted from logit to percentage points. Confidence intervals are 95% Wald intervals and are not adjusted for multiple comparisons.
+- **Reading the estimates:** category estimates are for a brand of average size and price, at the week's point in the 20-week trend, converted from logit to percentage points. 95% confidence intervals for the rise in percentage points come from 10,000 simulations of the model estimates (seed 42), so they reflect uncertainty in both the usual rate and the rise; intervals for pairwise differences are Wald intervals on the logit scale. Intervals are not adjusted for multiple comparisons.
 - **Sensitivity analysis:** merging the two nail categories, random intercepts only, excluding 14 traffic-spike or zero-purchase weeks, and replacing the straight-line time trend with weekly effects.
 - **Interpretation:** this is observational data without discount or promotion records, so results describe patterns, not causes.
 
@@ -76,12 +76,12 @@ No category had fewer than 5 brands. Every category, including Other, had its hi
 
 | Category | Usual conversion | Rise before Black Friday | 95% CI of the rise |
 | --- | --- | --- | --- |
-| Nail polish & gel | 6.3% | +2.8 pp | 1.6 to 4.1 |
-| Tools & supplies | 6.1% | +3.3 pp | 2.0 to 4.8 |
-| Skin care & makeup | 5.3% | +2.9 pp | 1.6 to 4.4 |
-| Brows, lashes & waxing | 6.7% | +3.0 pp | 1.4 to 5.0 |
-| Hair care & color | 4.3% | +3.4 pp | 2.1 to 5.0 |
-| Nail art & decor | 4.8% | +2.2 pp | 0.7 to 4.1 |
+| Nail polish & gel | 6.3% | +2.8 pp | 1.6 to 4.2 |
+| Tools & supplies | 6.1% | +3.3 pp | 2.0 to 5.0 |
+| Skin care & makeup | 5.3% | +2.9 pp | 1.5 to 4.6 |
+| Brows, lashes & waxing | 6.7% | +3.0 pp | 1.4 to 5.1 |
+| Hair care & color | 4.3% | +3.4 pp | 2.0 to 5.2 |
+| Nail art & decor | 4.8% | +2.2 pp | 0.7 to 4.3 |
 
 Estimates from C2, for a brand of average size and price. Every interval is above zero. The overall test found no clear difference in the rise across categories (C2: LR = 4.7, df = 6, p = 0.58; C1: p = 0.66).
 
@@ -93,8 +93,8 @@ Estimates from C2, for a brand of average size and price. Every interval is abov
 | C1: + category-specific rise | 1284.9 |
 | C2: + size and price | 1230.0 |
 
-- Adding size and price improved the fit (C1 vs. C2: LR = 62.9, df = 4, p < 0.001), almost entirely through price.
-- Brands with higher prices tended to have lower usual conversion (price coefficient −0.43, 95% CI −0.52 to −0.33). Brand size showed no clear relationship (0.00, 95% CI −0.09 to 0.10), and neither size nor price clearly changed the pre-Black Friday rise.
+- Adding size and price improved the fit (C1 vs. C2: LR = 62.9, df = 4, p < 0.001).
+- Brands with higher prices tended to have lower usual conversion: outside the week before Black Friday, a brand with twice the price had about 0.74 times the odds of conversion (95% CI 0.70 to 0.80; log-price coefficient −0.43). Brand size showed no clear relationship (0.00, 95% CI −0.09 to 0.10), and neither size nor price clearly changed the pre-Black Friday rise.
 - After accounting for price, Nail art & decor's estimated usual conversion fell from 7.8% to 4.8%, and Tools & supplies' rose from 4.4% to 6.1%.
 
 ### 4. Pairwise comparisons (step 8)
@@ -133,8 +133,8 @@ Hair care & color tended to have lower usual conversion than Nail polish & gel, 
 
 1. Download the five monthly CSVs from Kaggle and load them into BigQuery as `ecommerce.2019_oct`, `ecommerce.2019_nov`, `ecommerce.2019_dec`, `ecommerce.2020_jan`, and `ecommerce.2020_feb`.
 2. Run `sql/category_pipeline.sql` from top to bottom, then save the last query in step C-5 as `data/brand_week_category.csv`. (The file is already included, so this step is optional.)
-3. `pip install -r requirements.txt` (tested on Python [3.15.2]).
-4. Run `notebooks/brand_category_analysis.ipynb`. Outputs are saved to `outputs/main/`; set `CATEGORY_SCHEME = "nail"` to run the merged-nail version into `outputs/nail/`.
+3. `pip install -r requirements.txt` (tested on Python 3.15.2).
+4. Run `brand_category_analysis.ipynb`. Outputs are saved to `outputs/main/`; set `CATEGORY_SCHEME = "nail"` to run the merged-nail version into `outputs/nail/`.
 
 ## Repository structure
 
