@@ -100,6 +100,20 @@ week_c Var                                    0.021    0.018
 ========================================================================================
 
 
+Convergence check (every model fit so far):
+                       model method  converged    random_effects convergence_warnings
+                          C0     ML       True intercept + slope                 none
+                          C1     ML       True intercept + slope                 none
+                          C2     ML       True intercept + slope                 none
+C2 without category x pre_bf     ML       True intercept + slope                 none
+                          C0   REML       True intercept + slope                 none
+                          C1   REML       True intercept + slope                 none
+                          C2   REML       True intercept + slope                 none
+ML models used in likelihood-ratio tests: C0, C1, C2, C2 without category x pre_bf
+  all converged: True
+  same random-effects structure: True (intercept + slope)
+  no convergence warnings: True
+
 ======================================================================
 Step 6. Diagnostics
 ======================================================================
@@ -108,20 +122,22 @@ Residual skewness = -1.30, kurtosis = 6.68
 ======================================================================
 Step 7. Category estimates
 ======================================================================
-Category estimates (typical brand; lift in pp at the week before BF):
+Category estimates (typical brand; lift in pp at the week before BF; pp CIs from simulation):
 model               category  brands  baseline_%  lift_pp  lift_pp_low  lift_pp_high
-   C1                   Nail      26        6.93     3.24         2.15          4.43
-   C1 Brows, lashes & waxing      10        6.41     2.91         1.34          4.74
-   C1      Hair care & color      10        3.98     3.05         1.85          4.48
-   C1     Skin care & makeup      12        5.69     3.25         1.87          4.86
-   C1       Tools & supplies      18        4.45     2.16         1.29          3.14
-   C1                  Other       9        7.13     2.70         0.97          4.73
-   C2                   Nail      26        5.92     2.64         1.67          3.72
-   C2 Brows, lashes & waxing      10        6.69     3.03         1.40          4.95
-   C2      Hair care & color      10        4.31     3.39         2.07          4.94
-   C2     Skin care & makeup      12        5.37     2.91         1.57          4.49
-   C2       Tools & supplies      18        6.02     3.29         2.01          4.74
-   C2                  Other       9        5.85     2.00         0.57          3.71
+   C1                   Nail      26        6.93     3.24         2.11          4.63
+   C1 Brows, lashes & waxing      10        6.41     2.91         1.31          5.10
+   C1      Hair care & color      10        3.98     3.05         1.73          4.85
+   C1     Skin care & makeup      12        5.69     3.25         1.78          5.24
+   C1       Tools & supplies      18        4.45     2.16         1.23          3.33
+   C1                  Other       9        7.13     2.70         0.93          5.09
+   C2                   Nail      26        5.92     2.64         1.64          3.78
+   C2 Brows, lashes & waxing      10        6.69     3.03         1.38          5.15
+   C2      Hair care & color      10        4.31     3.39         1.99          5.17
+   C2     Skin care & makeup      12        5.37     2.91         1.55          4.66
+   C2       Tools & supplies      18        6.02     3.29         1.98          4.85
+   C2                  Other       9        5.85     2.00         0.57          3.84
+
+In weeks other than the week before Black Friday, a brand with twice the price was associated with 0.76 times the conversion odds (95% CI 0.71 to 0.81), holding category and size fixed
 
 ======================================================================
 Step 8. Pairwise comparisons between categories

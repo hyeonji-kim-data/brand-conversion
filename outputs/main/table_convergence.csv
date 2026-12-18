@@ -1,0 +1,8 @@
+model,method,converged,random_effects,convergence_warnings
+C0,ML,True,intercept + slope,none
+C1,ML,True,intercept + slope,none
+C2,ML,True,intercept + slope,none
+C2 without category x pre_bf,ML,True,intercept + slope,none
+C0,REML,True,intercept + slope,none
+C1,REML,True,intercept + slope,none
+C2,REML,True,intercept + slope,none
